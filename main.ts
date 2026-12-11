@@ -91,10 +91,15 @@ function main() {
   const destination = join(OUTPUT_DIR, "POSTS.json");
   writeFileSync(destination, raw);
   const copied = readFileSync(destination);
+  if (copied.length !== raw.length) {
+    die(`the copied POSTS.json is ${copied.length} bytes, expected ${raw.length}`);
+  }
   if (sha256(copied) !== sha256(raw)) {
     die("the copied POSTS.json does not match the original");
   }
+  const ids = posts.map((address) => address.match(POST_ADDRESS)[2]);
   console.log(`main.ts: copied ${posts.length} post addresses to ${destination}`);
+  console.log(`main.ts: posts ${ids.join(", ")}`);
   console.log(`main.ts: sha256 ${sha256(raw)}`);
 }
 
